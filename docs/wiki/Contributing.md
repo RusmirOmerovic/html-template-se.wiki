@@ -1,7 +1,5 @@
 # Contributing 🤝
 
-1. Fork & Branch anlegen
-2. Tests/Linter laufen lassen
-3. Pull Request erstellen
-
-<span style="color:blue">Bitte Prettier und ESLint beachten.</span>
+1. Branch erstellen (`feature/...`)
+2. `npm run lint` & `npm run fmt:check`
+3. PR erstellen – CI muss grün sein

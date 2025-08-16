@@ -1,145 +1,141 @@
 # HTML-TEMPLATE-SE 🚀
 
-Ein modernes HTML/CSS/JS Projekt-Template mit:
-- Automatischem Linting & Formatting (ESLint, Stylelint, Prettier)
-- Vollständiger CI/CD Pipeline (GitHub Actions)
-- Docker & Compose Support
-- Automatischer README- & Wiki-Generierung via OpenAI
+Ein modernes HTML/CSS/JS Projekt-Template, das Entwicklern hilft, effiziente und wartbare Webanwendungen zu erstellen. Es bietet eine umfassende CI/CD-Pipeline, die Linting, Formatierung und Dokumentation automatisiert. Mit der Integration von Docker ermöglicht es eine einfache lokale Entwicklungsumgebung und eine nahtlose Bereitstellung.
 
----
+Das Ziel dieses Projekts ist es, die Entwicklungszeit zu verkürzen und die Codequalität zu erhöhen. Durch die Verwendung von Tools wie ESLint, Stylelint und Prettier wird sichergestellt, dass der Code konsistent und fehlerfrei bleibt. Die automatische Generierung von Dokumentation mit OpenAI erleichtert es, die Projektinformationen aktuell zu halten.
 
 ## 📦 Features
 
-- **Lint & Format**  
+- **Lint & Format**
   - HTML: `htmlhint`
   - CSS: `stylelint`
   - JS: `eslint`
   - Autoformat mit `prettier`
-- **CI/CD**  
+- **CI/CD**
   - Linting, Tests, Format-Checks
   - Automatische Doku-Generierung (README + Wiki)
-- **Docker & Compose**  
+- **Docker & Compose**
   - Lokaler Dev-Server
-- **OpenAI Integration**  
+- **OpenAI Integration**
   - Automatische Dokumentation aus Code-Kommentaren
 
----
+## ⚙️ Schnellstart
 
-## 📂 Projektstruktur
+### Mit npm
 
-```
-HTML-TEMPLATE-SE/
-├── docs/
-│   └── wiki/                # Wiki-Seiten
-│       └── _Sidebar.md      # Navigation
-├── scripts/
-│   ├── ai-readme.sh         # Generiert README
-│   └── generate-docs.mjs    # Kontext & Wiki-Generator
-├── .github/
-│   └── workflows/
-│       ├── ci.yml           # CI-Pipeline
-│       ├── docs.yml         # Doku-Generierung
-│       └── preview.yml      # Optionaler Preview-Flow
-├── package.json
-├── Dockerfile
-└── docker-compose.yml
-```
+1. Repository klonen:
 
----
+   ```bash
+   git clone https://github.com/<username>/html-template-se.git
+   cd html-template-se
+   ```
 
-## ⚙️ Einrichtung
+2. Abhängigkeiten installieren:
 
-### 1. Repository klonen
-```bash
-git clone https://github.com/<username>/html-template-se.git
-cd html-template-se
-```
+   ```bash
+   npm install
+   ```
 
-### 2. Abhängigkeiten installieren
-```bash
-npm install
-```
+3. Secrets setzen (siehe Installation).
 
-### 3. Secrets setzen
-Unter **Settings → Secrets and variables → Actions**:
-- `OPENAI_API_KEY` → Dein OpenAI API Key
-- `GITHUB_TOKEN` (Standard vorhanden)
+### Mit Docker (optional)
+
+1. Docker-Container starten:
+   ```bash
+   docker compose up --build
+   ```
+
+## 📥 Installation (macOS/Linux)
+
+1. Repository klonen:
+
+   ```bash
+   git clone https://github.com/<username>/html-template-se.git
+   cd html-template-se
+   ```
+
+2. Abhängigkeiten installieren:
+
+   ```bash
+   npm install
+   ```
+
+3. Secrets setzen:
+   - `OPENAI_API_KEY` → Dein OpenAI API Key
+   - `GITHUB_TOKEN` (Standard vorhanden)
 
 Optional für Cross-Repo:
+
 - `GH_PAT` → Personal Access Token mit `repo`-Rechten
-
-### 4. Docker (optional)
-```bash
-docker compose up --build
-```
-
----
-
-## 🛠️ CI/CD Pipelines
-
-### `ci.yml`
-- Lint-Checks
-- Format-Checks
-- Optional Tests
-
-### `docs.yml`
-- Trigger: Push auf `main` oder manuell
-- Generiert README via OpenAI
-- Baut Wiki aus Code-Kommentaren
-- Formatiert und pusht Änderungen
-- Erstellt PR bei README-Änderungen
-- Hard-Overwrite der Wiki-Seiten
-
-### `preview.yml` (optional)
-- Preview-Doku für Feature-Branches
-
----
 
 ## 📖 Nutzung
 
-### Lint & Format
-```bash
-npm run lint        # Alle Lints
-npm run fmt         # Autoformat
-npm run fmt:check   # Nur prüfen
-```
+### npm Scripts
+
+| Script              | Beschreibung                     |
+| ------------------- | -------------------------------- |
+| `npm run lint`      | Führt alle Lint-Checks aus.      |
+| `npm run fmt`       | Formatiert den Code automatisch. |
+| `npm run fmt:check` | Überprüft die Formatierung.      |
 
 ### Doku-Generierung manuell starten
+
 ```bash
 gh workflow run docs.yml -f force_refresh=true
 ```
 
----
+## 🔄 CI/CD
 
-## 🔧 Anpassungen für Nutzer
+### Workflows
 
-- **Sidebar bearbeiten**  
-  Datei `docs/wiki/_Sidebar.md` editieren, um Navigationsstruktur zu ändern.
-- **OpenAI Prompt erweitern**  
-  In `scripts/ai-readme.sh` den Prompt anpassen, um detailliertere Beschreibungen zu erzeugen.
-- **CI/CD anpassen**  
-  Workflows unter `.github/workflows` bearbeiten.
+- **`ci.yml`**
+  - Lint-Checks
+  - Format-Checks
+  - Optional Tests
 
----
+- **`docs.yml`**
+  - Trigger: Push auf `main` oder manuell
+  - Generiert README via OpenAI
+  - Baut Wiki aus Code-Kommentaren
+  - Formatiert und pusht Änderungen
+  - Erstellt PR bei README-Änderungen
+  - Hard-Overwrite der Wiki-Seiten
 
-## 🤖 OpenAI Prompt-Erweiterung
+- **`preview.yml`** (optional)
+  - Preview-Doku für Feature-Branches
 
-Der Prompt in `ai-readme.sh` kann erweitert werden, um z. B. technische Details, Codebeispiele oder Projektvisionen automatisch zu generieren.
+## 📂 Ordnerstruktur
 
-Beispiel:
-```bash
-PROMPT="Erstelle ein README mit Fokus auf Deployments, Security Best Practices und Code-Beispielen."
-```
+| Verzeichnis          | Beschreibung                         |
+| -------------------- | ------------------------------------ |
+| `docs/`              | Wiki-Seiten                          |
+| `scripts/`           | Skripte zur Dokumentationserstellung |
+| `.github/workflows/` | CI/CD-Pipelines                      |
+| `package.json`       | Projektabhängigkeiten                |
+| `Dockerfile`         | Docker-Setup                         |
+| `docker-compose.yml` | Docker-Compose Konfiguration         |
 
----
+## 🛠️ Troubleshooting
 
-## 🧩 Branch-Strategie
-- **main** → Produktion
-- **feature/** → Entwicklung neuer Features
-- **develop/testing** (optional) → Preview-Deployments
+1. **Fehler bei npm install**
+   - **Lösung:** Stelle sicher, dass Node.js und npm korrekt installiert sind.
 
----
+2. **Docker-Container startet nicht**
+   - **Lösung:** Überprüfe die Docker-Installation und führe `docker-compose up --build` erneut aus.
 
-## 🏆 Fazit
-Mit **HTML-TEMPLATE-SE** hast du eine solide, CI/CD-gestützte Projektbasis, die sich automatisch dokumentiert.  
-Einfach forken, API-Key setzen und loslegen! 🚀
+3. **Linting-Fehler**
+   - **Lösung:** Führe `npm run lint` aus und behebe die angegebenen Probleme.
+
+4. **Dokumentation wird nicht generiert**
+   - **Lösung:** Stelle sicher, dass der `OPENAI_API_KEY` korrekt gesetzt ist.
+
+5. **CI/CD-Pipeline schlägt fehl**
+   - **Lösung:** Überprüfe die Logs in GitHub Actions für spezifische Fehlermeldungen.
+
+## 🤝 Contribution
+
+Beiträge sind willkommen! Bitte erstelle einen Fork des Repositories, nimm deine Änderungen vor und reiche einen Pull-Request ein. Achte darauf, die Code-Qualität und die Dokumentation zu berücksichtigen.
+
+## 📄 Lizenz
+
+TODO: Lizenz ergänzen
